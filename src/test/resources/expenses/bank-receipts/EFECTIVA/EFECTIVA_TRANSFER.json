@@ -1,0 +1,100 @@
+{
+  "id" : "1a12ccf37b98731d",
+  "threadId" : "1a12ccf37b98731d",
+  "labelIds" : [ "UNREAD", "CATEGORY_UPDATES", "INBOX" ],
+  "snippet" : "ARMAS ABT MIGUEL Aquí te enviamos los datos de tu transferencia exitosa a otra cuenta de Financiera Efectiva Nro de Operación 9151869 Fecha 11/10/2026 Hora 04:12 PM Operación Otras cuentas bancos",
+  "payload" : {
+    "partId" : "",
+    "mimeType" : "text/html",
+    "filename" : "",
+    "headers" : [ {
+      "name" : "Delivered-To",
+      "value" : "miguel.armas.abt@gmail.com"
+    }, {
+      "name" : "Received",
+      "value" : "by 2002:a05:6504:9987:10b0:316:fafd:c0e0 with SMTP id c7-n1csp5691466lta;        Sun, 11 Oct 2026 14:12:20 -0700 (PDT)"
+    }, {
+      "name" : "X-Received",
+      "value" : "by 2002:a05:6820:1907:b0:6d7:fea2:526f with SMTP id 006d021491bc7-6ef0db05130mr5854501eaf.30.1791753140018;        Sun, 11 Oct 2026 14:12:20 -0700 (PDT)"
+    }, {
+      "name" : "ARC-Seal",
+      "value" : "i=1; a=rsa-sha256; t=1791753140; cv=none;        d=google.com; s=arc-20260327;        b=ff8R8vIhwyJ0Ig2RzwTVO0GQA2PqgVtK5WNf6tVvS9omQWRj7AALidWGkR7x5rF56y         QJwtS78CIm2ryYt8ue+puPqdQeuWVug3BBYYTkOdM5LoA1dhzBdWXNoMwAcPNYBuVKZ5         NgejoCfzGequ57XjIpyqGONQxAd5ZKb0oY3Rl5IWhJoyrkgwBUS/VQMDjMJtqp1yf8lZ         bJWUc24mPJQPTTm+aVi7bscXHw7Py9XS0Bx0kdpxkMm11X2oqaLN8KleQzdrYtCDIOsd         hhqkHYX9z+UK4Gpsg1wiG0G5/7DH9qrHEKvfFi7CLgm2fDNyonIcqeJAyUWVKpp/zqmb         K52g=="
+    }, {
+      "name" : "ARC-Message-Signature",
+      "value" : "i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;        h=to:content-transfer-encoding:mime-version:subject:message-id:from         :date:dkim-signature:dkim-signature;        bh=RmAxPXMJA+a/Kmd9Y+eVh2YQwkdXMtpbIGgkjQ0L3cM=;        fh=d/WazWfdIGHCSRObjzBiiHx35ELjcF1+ODzSXwgrESw=;        b=nVf0uhXjQFMRj7y0WIEUzGX6w0acbXWBba4NiXt53AG3dC9ipwFsI4uDVcL2I+xb5c         W/wsvZn67tyxLR1yk/oYY6FKp4PxR0EWJ9DQSQZCpskIbvWxf9cqtXTpSUu/BX63lUnQ         HfKoncGLkSOmh7lpKvsl2sFBs5Fdy+OCTf63w8UWTWENcoHM1vS3SLInajfoFuuzayME         XxMeYK3aNQEigHbqlbOJct0836Q5MK0iOTXM1GZnQTpek/Dx3KhSW2et0qREEfG7QYY5         5mEHhQACisaSLANIMRtVpxAocOpXZ8xau4K/3nPsf4+b8bt3i/eOS5H5tEsLbk9Zls7L         TSSw==;        dara=google.com"
+    }, {
+      "name" : "ARC-Authentication-Results",
+      "value" : "i=1; mx.google.com;       dkim=pass header.i=@efectiva.com.pe header.s=s1 header.b=SuKbrRF+;       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=\"Vab/loxr\";       spf=pass (google.com: domain of bounces+9291236-0392-miguel.armas.abt=gmail.com@em8068.efectiva.com.pe designates 168.245.75.11 as permitted sender) smtp.mailfrom=\"bounces+9291236-0392-miguel.armas.abt=gmail.com@em8068.efectiva.com.pe\";       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=efectiva.com.pe"
+    }, {
+      "name" : "Return-Path",
+      "value" : "<bounces+9291236-0392-miguel.armas.abt=gmail.com@em8068.efectiva.com.pe>"
+    }, {
+      "name" : "Received",
+      "value" : "from o1.ptr9336.efectiva.com.pe (o1.ptr9336.efectiva.com.pe. [168.245.75.11])        by mx.google.com with ESMTPS id 586e51a60fabf-4a2a86b9c9dsi11972502fac.294.2026.10.11.14.12.18        for <miguel.armas.abt@gmail.com>        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);        Sun, 11 Oct 2026 14:12:20 -0700 (PDT)"
+    }, {
+      "name" : "Received-SPF",
+      "value" : "pass (google.com: domain of bounces+9291236-0392-miguel.armas.abt=gmail.com@em8068.efectiva.com.pe designates 168.245.75.11 as permitted sender) client-ip=168.245.75.11;"
+    }, {
+      "name" : "Authentication-Results",
+      "value" : "mx.google.com;       dkim=pass header.i=@efectiva.com.pe header.s=s1 header.b=SuKbrRF+;       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=\"Vab/loxr\";       spf=pass (google.com: domain of bounces+9291236-0392-miguel.armas.abt=gmail.com@em8068.efectiva.com.pe designates 168.245.75.11 as permitted sender) smtp.mailfrom=\"bounces+9291236-0392-miguel.armas.abt=gmail.com@em8068.efectiva.com.pe\";       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=efectiva.com.pe"
+    }, {
+      "name" : "DKIM-Signature",
+      "value" : "v=1; a=rsa-sha256; c=relaxed/relaxed; d=efectiva.com.pe; h=date:from:subject:mime-version:content-type:content-transfer-encoding: to:cc:content-type:date:feedback-id:from:subject:to; s=s1; t=1791753138; bh=RmAxPXMJA+a/Kmd9Y+eVh2YQwkdXMtpbIGgkjQ0L3cM=; b=SuKbrRF+sK3P4qa/ZCRb3rCkw2Og5Vl95GD6RYaLGx5maE5TgLSVliVMh2vc7UVDn00p sP2OW+0DGbellet/ErrACmKzb4mRgLfrW+x6Z3cunwufjn8hgQ+H05TxI5KnlQGYJG8gn/ ocP6ueT8UDlS5p2fD95C+X0CXHjxZ+Kfz4uuVUAsxpZQkZbs0yeugYWMoqggLYZyhstUFf Oo9+vk2e74PVI0N6149bMk8d2FALdus6vNrYhbEgKYOFmEgGSq+o1Ixb+C7BVRdPVZFi2i 9poc/o0Un3Lz7cupwgjvpCU3fEhKw0i4rNL1bW7mAlZJLxAV8Mrm9xydd80rv97Q=="
+    }, {
+      "name" : "DKIM-Signature",
+      "value" : "v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info; h=date:from:subject:mime-version:content-type:content-transfer-encoding: to:cc:content-type:date:feedback-id:from:subject:to; s=smtpapi; t=1791753138; bh=RmAxPXMJA+a/Kmd9Y+eVh2YQwkdXMtpbIGgkjQ0L3cM=; b=Vab/loxrRrEaKj7nsTCmimltpTH5KE7ZJ1YJDNxbrFdjLor3hlTLebNNUgDzhb89VAJW VwYjGqAbgt7KFj16H0oyWIdB5tyX+I2oKxdgtXWKVLIa2cSc32qLNs2HAX2fbWPuBGeAbv taRkTF1/MEL7qx6oy1Eqq8gSRIYSyoLtE="
+    }, {
+      "name" : "Received",
+      "value" : "by recvd-5fc44868d6-k2cmz with SMTP id recvd-5fc44868d6-k2cmz-1-6ACBFBB2-2E 2026-10-11 21:12:18.500674039 +0000 UTC m=+1051874.027885126"
+    }, {
+      "name" : "Received",
+      "value" : "from smtp.efectiva.com.pe (unknown) by geopod-ismtpd-38 (SG) with ESMTP id 0gXom6J7STKW7ixSTO_4jQ for <miguel.armas.abt@gmail.com>; Sun, 11 Oct 2026 21:12:18.398 +0000 (UTC)"
+    }, {
+      "name" : "Received",
+      "value" : "from SPIBMCAN2.grupoefe.local ([10.142.18.32]) by smtp.efectiva.com.pe with Microsoft SMTPSVC(10.0.17763.1697);\t Sun, 11 Oct 2026 16:12:17 -0500"
+    }, {
+      "name" : "Date",
+      "value" : "Sun, 11 Oct 2026 21:12:18 +0000 (UTC)"
+    }, {
+      "name" : "From",
+      "value" : "\"notificaciones@efectiva.com.pe\" <notificaciones@efectiva.com.pe>"
+    }, {
+      "name" : "Message-ID",
+      "value" : "<57649380.469.1791753137634@SPIBMCAN2.grupoefe.local>"
+    }, {
+      "name" : "Subject",
+      "value" : "Constancia de operación - Transferencia a otros bancos"
+    }, {
+      "name" : "MIME-Version",
+      "value" : "1.0"
+    }, {
+      "name" : "Content-Type",
+      "value" : "text/html; charset=iso-8859-1"
+    }, {
+      "name" : "Content-Transfer-Encoding",
+      "value" : "quoted-printable"
+    }, {
+      "name" : "Return-Path",
+      "value" : "notificaciones@efectiva.com.pe"
+    }, {
+      "name" : "X-OriginalArrivalTime",
+      "value" : "11 Oct 2026 21:12:17.0635 (UTC) FILETIME=[322EF330:01DD59C5]"
+    }, {
+      "name" : "X-SG-EID",
+      "value" : "u001.5LNmzYNMUveaqXQydC+1YumJqrBkZVxlhD8paa5XBbxktpfao+PHn61MTKDOiBtGTlAOqO9i/Uh83l01QS3xogw8LZVG4PXh+b0J4+0q5R1iLPQMJrhog4s3hWP2DgP2dLjMoWRb6mmvJmfkfkV/WiUzebUFi7EUToiHIaeqwVK1PxX+oFuogclHU6z3xwjb3ml3sdIhShiSWYEBOJ/v/sVGdbe7ENxN2mV8OTU+hqKNHY9WciZfSZ4BBEJwOiJrnxrEQ7bH7XIRQlekq34g/3a807tjIw/uh2ub4ixIuis="
+    }, {
+      "name" : "To",
+      "value" : "\"miguel.armas.abt@gmail.com\" <miguel.armas.abt@gmail.com>"
+    }, {
+      "name" : "X-Entity-ID",
+      "value" : "u001.cQLRNIND16D+1j6olqP9uw=="
+    } ],
+    "body" : {
+      "size" : 5808,
+      "data" : "PCFET0NUWVBFIGh0bWw-PGh0bWw-PGhlYWQ-IDxtZXRhIGNoYXJzZXQ9IlVURi04Ij4gPG1ldGEgaHR0cC1lcXVpdj0iWC1VQS1Db21wYXRpYmxlIiBjb250ZW50PSJJRT1lZGdlIj4gPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCwgaW5pdGlhbC1zY2FsZT0xLjAiPiA8dGl0bGU-PC90aXRsZT48L2hlYWQ-PGJvZHk-IDx0YWJsZSByb2xlPSJwcmVzZW50YXRpb24iIGNlbGxzcGFjaW5nPSIwIiBjZWxscGFkZGluZz0iMCIgYm9yZGVyPSIwIiB3aWR0aD0iMTAwJSIgYWxpZ249ImNlbnRlciI-IDx0cj4gPHRkIGFsaWduPSJjZW50ZXIiPiA8dGFibGUgcm9sZT0icHJlc2VudGF0aW9uIiBjZWxsc3BhY2luZz0iMCIgY2VsbHBhZGRpbmc9IjAiIGJvcmRlcj0iMCIgYWxpZ249ImNlbnRlciIgc3R5bGU9Im1heC13aWR0aDogNTgwcHg7d2lkdGg6IDEwMCU7bWFyZ2luOiAwIGF1dG87YmFja2dyb3VuZC1jb2xvcjogI2ZmZmZmZjtib3JkZXI6IDIwcHggc29saWQgI0RBREFEQSI-IDx0cj4gPHRkIGFsaWduPSJjZW50ZXIiPjxpbWcgc3JjPSJodHRwczovL3d3dy5lZmVjdGliYW5rLnBlL3dwLWNvbnRlbnQvdXBsb2Fkcy8yMDI0LzExL01haWxpbmctRWZlY3RpdmEtRGlnaXRhbC0xMS5wbmciIHdpZHRoPSI1ODAiIHN0eWxlPSJkaXNwbGF5OiBibG9jazsgYm9yZGVyOiAwcHgiLz48L3RkPjwvdHI-PHRyPiA8dGQ-IDx0YWJsZSBzdHlsZT0ibWFyZ2luOiA2MHB4IDAgNjBweCAwIiByb2xlPSJwcmVzZW50YXRpb24iIHdpZHRoPSIxMDAlIiBjZWxscGFkZGluZz0iMCIgY2VsbHNwYWNpbmc9IjAiIGJvcmRlcj0iMCI-IDx0cj4gPHRkIHdpZHRoPSI0MCUiIHZhbGlnbj0idG9wIiBzdHlsZT0icGFkZGluZzogNTBweCAxMHB4OyI-PGltZyBzcmM9Imh0dHBzOi8vd3d3LmVmZWN0aWJhbmsucGUvd3AtY29udGVudC91cGxvYWRzLzIwMjQvMTEvc2luZm9uZG8tMDYucG5nIiBhbHQ9InNhbHVkbyIgc3R5bGU9IndpZHRoOiAxMDAlOyBtYXgtd2lkdGg6IDUwJTsiLz4gPHAgc3R5bGU9ImZvbnQtZmFtaWx5OidBcmlhbCcsc2Fucy1zZXJpZjsgbGluZS1oZWlnaHQ6bm9ybWFsOyBmb250LXNpemU6IDE4cHg7IGNvbG9yOiAjMzY2RUY2O3BhZGRpbmctbGVmdDogMjBweDsiPiBBUk1BUyBBQlQgTUlHVUVMIDwvcD48cCBzdHlsZT0iZm9udC1zaXplOjE0cHg7IGZvbnQtZmFtaWx5OidBcmlhbCcsc2Fucy1zZXJpZjsgbGluZS1oZWlnaHQ6bm9ybWFsOyBjb2xvcjojNjA2MDYwO3BhZGRpbmctbGVmdDogMjBweDsiPkFxdSZpYWN1dGU7IHRlIGVudmlhbW9zIGxvcyBkYXRvcyBkZSB0dSB0cmFuc2ZlcmVuY2lhIGV4aXRvc2EgYSBvdHJhIGN1ZW50YSBkZSBGaW5hbmNpZXJhIEVmZWN0aXZhIDwvcD48L3RkPjx0ZCB3aWR0aD0iNjAlIiB2YWxpZ249InRvcCIgc3R5bGU9InBhZGRpbmc6IDEwcHg7Ij4gPHRhYmxlIGFsaWduPSJjZW50ZXIiIHJvbGU9InByZXNlbnRhdGlvbiIgd2lkdGg9IjEwMCUiIGJnY29sb3I9IiNmZmZmZmYiIGJvcmRlcj0iMCIgY2VsbHBhZGRpbmc9IjIiIGNlbGxzcGFjaW5nPSI1IiBzdHlsZT0iYm9yZGVyLXJhZGl1czogMTJweDsgYm9yZGVyOiA2cHggc29saWQgI2ZmN2Q0NjsiPiA8dHI-IDx0ZCB3aWR0aD0iNTAlIiBhbGlnbj0ibGVmdCIgc3R5bGU9IiBjb2xvcjogIzYwNjA2MDsgZm9udC1mYW1pbHk6IEFyaWFsOyBmb250LXNpemU6IDExcHggO3BhZGRpbmc6IDVweDsiPiBOcm8gZGUgT3BlcmFjacOzbiA8L3RkPjx0ZCB3aWR0aD0iNTAlIiBhbGlnbj0icmlnaHQiIHN0eWxlPSJjb2xvcjogI2ZmN2Q0NjsgdGV4dC1hbGlnbjogcmlnaHQ7IGZvbnQtZmFtaWx5OiBBcmlhbDsgZm9udC1zaXplOiAxMXB4O3BhZGRpbmc6IDVweDsiPiA5MTUxODY5IDwvdGQ-PC90cj48dHI-IDx0ZCB3aWR0aD0iNTAlIiBhbGlnbj0ibGVmdCIgc3R5bGU9IiBjb2xvcjogIzYwNjA2MDsgZm9udC1mYW1pbHk6IEFyaWFsOyBmb250LXNpemU6IDExcHggO3BhZGRpbmc6IDVweDsiPiBGZWNoYSA8L3RkPjx0ZCB3aWR0aD0iNTAlIiBhbGlnbj0icmlnaHQiIHN0eWxlPSJjb2xvcjogI2ZmN2Q0NjsgdGV4dC1hbGlnbjogcmlnaHQ7IGZvbnQtZmFtaWx5OiBBcmlhbDsgZm9udC1zaXplOiAxMXB4O3BhZGRpbmc6IDVweDsiPiAxMS8xMC8yMDI2IDwvdGQ-PC90cj48dHI-IDx0ZCB3aWR0aD0iNTAlIiBhbGlnbj0ibGVmdCIgc3R5bGU9IiBjb2xvcjogIzYwNjA2MDsgZm9udC1mYW1pbHk6IEFyaWFsOyBmb250LXNpemU6IDExcHggO3BhZGRpbmc6IDVweDsiPiBIb3JhIDwvdGQ-PHRkIHdpZHRoPSI1MCUiIGFsaWduPSJyaWdodCIgc3R5bGU9ImNvbG9yOiAjZmY3ZDQ2OyB0ZXh0LWFsaWduOiByaWdodDsgZm9udC1mYW1pbHk6IEFyaWFsOyBmb250LXNpemU6IDExcHg7cGFkZGluZzogNXB4OyI-IDA0OjEyIFBNIDwvdGQ-PC90cj48dHI-IDx0ZCB3aWR0aD0iNTAlIiBhbGlnbj0ibGVmdCIgc3R5bGU9IiBjb2xvcjogIzYwNjA2MDsgZm9udC1mYW1pbHk6IEFyaWFsOyBmb250LXNpemU6IDExcHggO3BhZGRpbmc6IDVweDsiPiBPcGVyYWNpw7NuIDwvdGQ-PHRkIHdpZHRoPSI1MCUiIGFsaWduPSJyaWdodCIgc3R5bGU9ImNvbG9yOiAjZmY3ZDQ2OyB0ZXh0LWFsaWduOiByaWdodDsgZm9udC1mYW1pbHk6IEFyaWFsOyBmb250LXNpemU6IDExcHg7cGFkZGluZzogNXB4OyI-IE90cmFzIGN1ZW50YXMgYmFuY29zIGxvY2FsZXMgPC90ZD48L3RyPjx0cj4gPHRkIHdpZHRoPSI1MCUiIGFsaWduPSJsZWZ0IiBzdHlsZT0iIGNvbG9yOiAjNjA2MDYwOyBmb250LWZhbWlseTogQXJpYWw7IGZvbnQtc2l6ZTogMTFweCA7cGFkZGluZzogNXB4OyI-IFRpcG8gZGUgdHJhbnNmZXJlbmNpYSA8L3RkPjx0ZCB3aWR0aD0iNTAlIiBhbGlnbj0icmlnaHQiIHN0eWxlPSJjb2xvcjogI2ZmN2Q0NjsgdGV4dC1hbGlnbjogcmlnaHQ7IGZvbnQtZmFtaWx5OiBBcmlhbDsgZm9udC1zaXplOiAxMXB4O3BhZGRpbmc6IDVweDsiPiBUcmFuc2ZlcmVuY2lhIElubWVkaWF0YTwvdGQ-PC90cj48dHI-IDx0ZCB3aWR0aD0iNTAlIiBhbGlnbj0ibGVmdCIgc3R5bGU9IiBjb2xvcjogIzYwNjA2MDsgZm9udC1mYW1pbHk6IEFyaWFsOyBmb250LXNpemU6IDExcHggO3BhZGRpbmc6IDVweDsiPiBUcmFuc2ZpcmllbmRvIGEgPC90ZD48dGQgd2lkdGg9IjUwJSIgYWxpZ249InJpZ2h0IiBzdHlsZT0iY29sb3I6ICNmZjdkNDY7IHRleHQtYWxpZ246IHJpZ2h0OyBmb250LWZhbWlseTogQXJpYWw7IGZvbnQtc2l6ZTogMTFweDtwYWRkaW5nOiA1cHg7Ij4gTUlHVUVMIFJPRCoqKiBBUk0qKiogQUJUKioqIDwvdGQ-PC90cj48dHI-IDx0ZCB3aWR0aD0iNTAlIiBhbGlnbj0ibGVmdCIgc3R5bGU9IiBjb2xvcjogIzYwNjA2MDsgZm9udC1mYW1pbHk6IEFyaWFsOyBmb250LXNpemU6IDExcHggO3BhZGRpbmc6IDVweDsiPjwvdGQ-PHRkIHdpZHRoPSI1MCUiIGFsaWduPSJyaWdodCIgc3R5bGU9ImNvbG9yOiAjZmY3ZDQ2OyB0ZXh0LWFsaWduOiByaWdodDsgZm9udC1mYW1pbHk6IEFyaWFsOyBmb250LXNpemU6IDExcHg7cGFkZGluZzogNXB4OyI-IDAwMjE5MzExNTMyMTgyNDA4OTE5IDwvdGQ-PC90cj48dHI-IDx0ZCB3aWR0aD0iNTAlIiBhbGlnbj0ibGVmdCIgc3R5bGU9IiBjb2xvcjogIzYwNjA2MDsgZm9udC1mYW1pbHk6IEFyaWFsOyBmb250LXNpemU6IDExcHggO3BhZGRpbmc6IDVweDsiPiBDdWVudGEgT3JpZ2VuIDwvdGQ-PHRkIHdpZHRoPSI1MCUiIGFsaWduPSJyaWdodCIgc3R5bGU9ImNvbG9yOiAjZmY3ZDQ2OyB0ZXh0LWFsaWduOiByaWdodDsgZm9udC1mYW1pbHk6IEFyaWFsOyBmb250LXNpemU6IDExcHg7cGFkZGluZzogNXB4OyI-Q3VlbnRhIERpZ2l0YWwgMDAxODQ5OTM2MDAwMSA8L3RkPjwvdHI-PHRyPiA8dGQgd2lkdGg9IjUwJSIgYWxpZ249ImxlZnQiIHN0eWxlPSIgY29sb3I6ICM2MDYwNjA7IGZvbnQtZmFtaWx5OiBBcmlhbDsgZm9udC1zaXplOiAxMXB4IDtwYWRkaW5nOiA1cHg7Ij5JVEY8L3RkPjx0ZCB3aWR0aD0iNTAlIiBhbGlnbj0icmlnaHQiIHN0eWxlPSJjb2xvcjogI2ZmN2Q0NjsgdGV4dC1hbGlnbjogcmlnaHQ7IGZvbnQtZmFtaWx5OiBBcmlhbDsgZm9udC1zaXplOiAxMXB4O3BhZGRpbmc6IDVweDsiPiBTLzAuMDAgPC90ZD48L3RyPjx0cj4gPHRkIHdpZHRoPSI1MCUiIGFsaWduPSJsZWZ0IiBzdHlsZT0iIGNvbG9yOiAjNjA2MDYwOyBmb250LWZhbWlseTogQXJpYWw7IGZvbnQtc2l6ZTogMTFweCA7cGFkZGluZzogNXB4OyI-Q29taXNpJm9hY3V0ZTtuPC90ZD48dGQgd2lkdGg9IjUwJSIgYWxpZ249InJpZ2h0IiBzdHlsZT0iY29sb3I6ICNmZjdkNDY7IHRleHQtYWxpZ246IHJpZ2h0OyBmb250LWZhbWlseTogQXJpYWw7IGZvbnQtc2l6ZTogMTFweDtwYWRkaW5nOiA1cHg7Ij4gR1JBVElTIDwvdGQ-PC90cj48dHI-IDx0ZCB3aWR0aD0iNTAlIiBhbGlnbj0ibGVmdCIgc3R5bGU9IiBjb2xvcjogIzYwNjA2MDsgZm9udC1mYW1pbHk6IEFyaWFsOyBmb250LXNpemU6IDExcHggO3BhZGRpbmc6IDVweDsiPiBNb250byA8L3RkPjx0ZCB3aWR0aD0iNTAlIiBhbGlnbj0icmlnaHQiIHN0eWxlPSJjb2xvcjogI2ZmN2Q0NjsgdGV4dC1hbGlnbjogcmlnaHQ7IGZvbnQtZmFtaWx5OiBBcmlhbDsgZm9udC1zaXplOiAxMXB4O3BhZGRpbmc6IDVweDsiPiBTLzQwMDAuMDAgPC90ZD48L3RyPjx0cj4gPHRkIHdpZHRoPSI1MCUiIGFsaWduPSJsZWZ0IiBzdHlsZT0iIGNvbG9yOiAjNjA2MDYwOyBmb250LWZhbWlseTogQXJpYWw7IGZvbnQtc2l6ZTogMTFweCA7cGFkZGluZzogNXB4OyI-IFJlZmVyZW5jaWEgPC90ZD48dGQgd2lkdGg9IjUwJSIgYWxpZ249InJpZ2h0IiBzdHlsZT0iY29sb3I6ICNmZjdkNDY7IHRleHQtYWxpZ246IHJpZ2h0OyBmb250LWZhbWlseTogQXJpYWw7IGZvbnQtc2l6ZTogMTFweDtwYWRkaW5nOiA1cHg7Ij4gVHJhbnNmZXJlbmNpYSBpbm1lZGlhdGEgPC90ZD48L3RyPjwvdGFibGU-IDwvdGQ-PC90cj48L3RhYmxlPiA8L3RkPjwvdHI-PHRyPiA8dGQgYWxpZ249ImNlbnRlciI-PGltZyBzcmM9Imh0dHBzOi8vd3d3LmVmZWN0aWJhbmsucGUvd3AtY29udGVudC91cGxvYWRzLzIwMjQvMTEvc2luZm9uZG8tMDcucG5nIiB3aWR0aD0iNTgwIiBzdHlsZT0iZGlzcGxheTogYmxvY2s7IGJvcmRlcjogMHB4Ii8-PC90ZD48L3RyPjwvdGFibGU-IDwvdGQ-PC90cj48L3RhYmxlPjxpbWcgc3JjPSJodHRwczovL3U5MjkxMjM2LmN0LnNlbmRncmlkLm5ldC93Zi9vcGVuP3Vwbj11MDAxLnZqdnA4b0NnMGs4T1JwbXVIOC0yQjZsN2diSjZoaEZmQmVpRmstMkZYelhNb3hCNnEzZzY1Z2k5NFlVWGJoT3lNMGNSb1NnY1hKdEY1bHZtWVhZaU9VckFBMDZHb2t3VkoxQUsyVWVpcllXaHRMZHFGSVJLZEZpcjM0MlZCNkFaMEp6ajN1SDhFZGxuRlVLWUF3dEYwcXU0UC0yRktWQTY3eTZGZEJscmducC0yQk1yMWtJZEIxOVlELTJCcUVaS0J1R1NXd0lJZWpvUkRWNE9YQzM0blRmckJpYU50VVZZZEpNQ0pXeDJqMVo3Z3pJVWlWb1BRLTNEIiBhbHQ9IiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgYm9yZGVyPSIwIiBzdHlsZT0iaGVpZ2h0OjFweCAhaW1wb3J0YW50O3dpZHRoOjFweCAhaW1wb3J0YW50O2JvcmRlci13aWR0aDowICFpbXBvcnRhbnQ7bWFyZ2luLXRvcDowICFpbXBvcnRhbnQ7bWFyZ2luLWJvdHRvbTowICFpbXBvcnRhbnQ7bWFyZ2luLXJpZ2h0OjAgIWltcG9ydGFudDttYXJnaW4tbGVmdDowICFpbXBvcnRhbnQ7cGFkZGluZy10b3A6MCAhaW1wb3J0YW50O3BhZGRpbmctYm90dG9tOjAgIWltcG9ydGFudDtwYWRkaW5nLXJpZ2h0OjAgIWltcG9ydGFudDtwYWRkaW5nLWxlZnQ6MCAhaW1wb3J0YW50OyIvPjwvYm9keT48L2h0bWw-DQo="
+    }
+  },
+  "sizeEstimate" : 12316,
+  "historyId" : "2560689",
+  "internalDate" : "1791753138000"
+}

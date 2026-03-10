@@ -1,0 +1,13 @@
+code|enabled|messageSender|messageSubject
+BBVA_DEBIT_CARD|false|procesos@bbva.com.pe|"Has realizado un consumo con tu tarjeta BBVA"""
+BBVA_PLIN_MERCHANT_QR|false|procesos@bbva.com.pe|"Constancia de pago a comercios con QR"""
+BBVA_SERVICE_PAYMENT|false|procesos@bbva.com.pe|"BBVA - Constancia Pago de servicios"""
+BBVA_PLIN|false|procesos@bbva.com.pe|Constancia de operación transferencia PLIN
+BCP_CREDIT_CARD|false|notificaciones@notificacionesbcp.com.pe|"Realizaste un consumo con tu Tarjeta de Crédito BCP - Servicio de Notificaciones BCP"""
+BCP_DEBIT_CARD|false|notificaciones@notificacionesbcp.com.pe|Realizaste un consumo con tu Tarjeta de Débito BCP - Servicio de Notificaciones BCP
+BCP_OTHER_BANKS|false|notificaciones@notificacionesbcp.com.pe|Constancia de Transferencia a Otros Bancos - Servicio de Notificaciones BCP
+BCP_THIRD_PARTY_TRANSFER|false|notificaciones@notificacionesbcp.com.pe|Constancia de Transferencia a Terceros BCP - Servicio de Notificaciones BCP
+BCP_YAPE|false|notificaciones@yape.pe|Por tu seguridad, te notificaremos por cada yapeo que realices
+BCP_YAPE_PAYMENT|false|notificaciones@yape.pe|Pago exitoso
+IBK_PLIN|false|servicioalcliente@netinterbank.com.pe|Constancia de Pago Plin
+EFECTIVA_TRANSFER|true|notificaciones@efectiva.com.pe|Constancia de operación
