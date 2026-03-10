@@ -1,0 +1,2311 @@
+openapi: 3.1.0
+info:
+  title: Personal Finances V1
+  version: 1.0.0
+  description: |
+    API de gastos, ingresos, préstamos y sincronización de finanzas personales.
+
+tags:
+  - name: Movement
+  - name: Expense
+  - name: Income
+  - name: Currency
+  - name: Expense CSV
+  - name: Expense Category
+  - name: Settings
+  - name: Loan
+
+paths:
+  /movements/summary:
+    get:
+      tags:
+        - Movement
+      summary: Consultar totales del calendario por dirección.
+      operationId: getMovementSummary
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+        - name: from
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/DateIsoSchema'
+        - name: to
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/DateIsoSchema'
+        - name: targetCurrency
+          in: query
+          schema:
+            $ref: '#/components/schemas/CurrencyCodeSchema'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MovementSummary'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /personal-finances/settings:
+    get:
+      tags: [Settings]
+      summary: Consultar los períodos configurados para gastos.
+      operationId: getPersonalFinancesSettings
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+      responses:
+        '200':
+          description: Configuración de gastos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PersonalFinancesSettings'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /personal-finances/preferences:
+    get:
+      tags: [Settings]
+      summary: Consultar preferencias de la cuenta autenticada.
+      operationId: getUserPreferences
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+      responses:
+        '200':
+          description: Preferencias con la zona horaria efectiva de la cuenta.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPreferences'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    patch:
+      tags: [Settings]
+      summary: Actualizar las preferencias de la cuenta autenticada.
+      description: Conserva los valores de los campos omitidos.
+      operationId: updateUserPreferences
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserPreferencesUpdate'
+      responses:
+        '200':
+          description: Preferencias actualizadas.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPreferences'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /personal-finances/sync-banks:
+    get:
+      tags: [Settings]
+      summary: Consultar los bancos disponibles y seleccionados.
+      operationId: getSyncBanks
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+      responses:
+        '200':
+          description: Catálogo y selección efectiva de bancos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyncBankSettings'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      tags: [Settings]
+      summary: Guardar los bancos seleccionados para sincronizar Gmail.
+      operationId: updateSyncBanks
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SyncBankSelection'
+      responses:
+        '200':
+          description: Catálogo y selección efectiva de bancos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyncBankSettings'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /currencies:
+    get:
+      tags: [Currency]
+      summary: Listar monedas habilitadas.
+      operationId: listCurrencies
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+      responses:
+        '200':
+          description: Catálogo de monedas habilitadas.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CurrencyDto'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /movements:
+    get:
+      tags:
+        - Movement
+      summary: Buscar movimientos de un usuario.
+      description: |
+        La operación busca los movimientos de un usuario aplicando filtros opcionales y paginación basada en cursor.
+      operationId: searchMovements
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+        - $ref: '#/components/parameters/RecipientQuery'
+        - name: text
+          in: query
+          description: Fragmento literal del comentario o destinatario, sin distinguir mayúsculas.
+          schema:
+            type: string
+            maxLength: 150
+        - $ref: '#/components/parameters/CategoryIdQuery'
+        - $ref: '#/components/parameters/CurrencyQuery'
+        - $ref: '#/components/parameters/FromDateQuery'
+        - $ref: '#/components/parameters/ToDateQuery'
+        - name: includeUndated
+          in: query
+          description: Incluye movimientos sin fecha aunque se especifique un intervalo de fechas.
+          schema:
+            type: boolean
+        - $ref: '#/components/parameters/EncodedCursorQuery'
+        - name: direction
+          in: query
+          description: Usa EXPENSE cuando se omite.
+          schema:
+            $ref: '#/components/schemas/TransactionScope'
+      responses:
+        '200':
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MovementSearchResponseDto'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /expenses:
+    post:
+      tags:
+        - Expense
+      summary: Registrar un gasto del usuario.
+      description: La operación registra un nuevo gasto del usuario.
+      operationId: saveExpense
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExpenseSaveRequestDto'
+      responses:
+        '201':
+          description: Created
+          headers:
+            Location:
+              description: URI relativa del recurso creado.
+              schema:
+                type: string
+                examples:
+                  - '/expenses/67dd91d7e4b0d92f2f123456'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExpenseSaveResponseDto'
+              x-codegen-returnType: java.util.concurrent.CompletionStage<jakarta.ws.rs.core.Response>
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /expenses/{expenseId}:
+    put:
+      tags:
+        - Expense
+      summary: Actualizar un gasto del usuario.
+      description: La operación actualiza mediante ID un gasto existente del usuario.
+      operationId: updateExpense
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+        - $ref: '#/components/parameters/ExpenseIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExpenseUpdateRequestDto'
+      responses:
+        '204':
+          description: No Content
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - Expense
+      summary: Eliminar un gasto del usuario.
+      description: La operación elimina mediante ID un gasto existente del usuario.
+      operationId: deleteExpense
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+        - $ref: '#/components/parameters/ExpenseIdPath'
+      responses:
+        '204':
+          description: No Content
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /incomes:
+    post:
+      tags:
+        - Income
+      summary: Registrar un ingreso del usuario.
+      description: La operación registra un nuevo ingreso del usuario.
+      operationId: saveIncome
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IncomeSaveRequest'
+      responses:
+        '201':
+          description: Created
+          headers:
+            Location:
+              description: URI relativa del recurso creado.
+              schema:
+                type: string
+                examples:
+                  - '/incomes/67dd91d7e4b0d92f2f123456'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IncomeSaveResponse'
+              x-codegen-returnType: java.util.concurrent.CompletionStage<jakarta.ws.rs.core.Response>
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /incomes/{incomeId}:
+    put:
+      tags:
+        - Income
+      summary: Actualizar un ingreso del usuario.
+      description: La operación actualiza mediante ID un ingreso existente del usuario.
+      operationId: updateIncome
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+        - $ref: '#/components/parameters/IncomeIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IncomeUpdateRequest'
+      responses:
+        '204':
+          description: No Content
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '409':
+          description: El movimiento está vinculado a un préstamo.
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - Income
+      summary: Eliminar un ingreso del usuario.
+      description: La operación elimina mediante ID un ingreso existente del usuario.
+      operationId: deleteIncome
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+        - $ref: '#/components/parameters/IncomeIdPath'
+      responses:
+        '204':
+          description: No Content
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '409':
+          description: El movimiento está vinculado a un préstamo.
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /movements/sync:
+    post:
+      tags:
+        - Movement
+      summary: Sincronizar nuevos movimientos desde la bandeja de correo electrónico del usuario.
+      description: |
+        La operación busca nuevos mensajes de Gmail a partir del último checkpoint
+        registrado, extrae los movimientos encontrados y los guarda en base de datos.
+
+        Si se guardaron nuevos movimientos, devuelve una lista con sus `gmailMessageId`.
+
+        Si no se guardó ningún movimiento, responde sin contenido.
+      operationId: syncMovements
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/GmailAccessToken'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MovementSyncResponseDto'
+              x-codegen-returnType: jakarta.ws.rs.core.Response
+        '204':
+          description: No Content
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /expenses/csv/export:
+    get:
+      tags:
+        - Expense CSV
+      summary: Exportar gastos a CSV
+      description: |
+        Esta operación exporta los gastos del usuario en formato CSV aplicando filtros opcionales.
+      operationId: exportCsv
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+        - $ref: '#/components/parameters/RecipientQuery'
+        - $ref: '#/components/parameters/CategoryIdQuery'
+        - $ref: '#/components/parameters/CurrencyQuery'
+        - $ref: '#/components/parameters/FromDateQuery'
+        - $ref: '#/components/parameters/ToDateQuery'
+      responses:
+        '200':
+          description: Ok
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+                examples:
+                  - attachment; filename="expenses-25-05-2026.csv"
+          content:
+            text/csv:
+              schema:
+                $ref: '#/components/schemas/ExpenseCsvSchema'
+              x-codegen-returnType: org.jboss.resteasy.reactive.RestMulti<io.vertx.core.buffer.Buffer>
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /expenses/analysis:
+    get:
+      tags:
+        - Expense
+      summary: Consultar importes y distribución de gastos por moneda y categoría.
+      operationId: getExpenseAnalysis
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+        - name: from
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/DateIsoSchema'
+        - name: to
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/DateIsoSchema'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExpenseAnalysis'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /expenses/categories/budget-summary:
+    get:
+      tags:
+        - Expense Category
+      summary: Consultar categorías y presupuesto total por período y moneda.
+      operationId: getExpenseBudgetSummary
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExpenseBudgetSummary'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /expenses/categories:
+    get:
+      tags:
+        - Expense Category
+      summary: Buscar las categorías de gastos configuradas por el usuario.
+      description: |
+        Esta operación busca las categorías de gastos configuradas por el usuario.
+      operationId: findAllCategories
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+      responses:
+        '200':
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ExpenseCategoryResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      tags:
+        - Expense Category
+      summary: Crear una categoría de gastos.
+      operationId: createExpenseCategory
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExpenseCategoryCreate'
+      responses:
+        '201':
+          description: Categoría creada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExpenseCategoryResponse'
+              x-codegen-returnType: jakarta.ws.rs.core.Response
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /expenses/categories/{categoryId}:
+    get:
+      tags:
+        - Expense Category
+      summary: Consultar una categoría de gastos.
+      operationId: getExpenseCategory
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+        - name: categoryId
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/CategoryIdSchema'
+      responses:
+        '200':
+          description: Categoría encontrada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExpenseCategoryResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      tags:
+        - Expense Category
+      summary: Actualizar una categoría de gastos.
+      operationId: updateExpenseCategory
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+        - name: categoryId
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/CategoryIdSchema'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExpenseCategoryUpdate'
+      responses:
+        '200':
+          description: Categoría actualizada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExpenseCategoryResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      tags:
+        - Expense Category
+      summary: Eliminar una categoría de gastos.
+      operationId: deleteExpenseCategory
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+        - name: categoryId
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/CategoryIdSchema'
+      responses:
+        '204':
+          description: Categoría eliminada.
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /expenses/categories/assignment:
+    post:
+      tags:
+        - Expense Category
+      summary: Aplicar categorías a los gastos existentes de un usuario.
+      description: |
+        Aplica categorías a los gastos del usuario dentro del período configurado por el servidor.
+      operationId: assignCategories
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExpenseCategoryAssignmentRequestDto'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExpenseUpdatedResponseDto'
+              x-codegen-returnType: jakarta.ws.rs.core.Response
+        '204':
+          description: No Content
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /loans:
+    get:
+      tags: [Loan]
+      operationId: listLoans
+      summary: Listar préstamos de la cuenta.
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+      responses:
+        '200':
+          description: Préstamos abiertos y pagados.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LoanResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '409':
+          description: El movimiento ya está vinculado o el abono excede el saldo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      tags: [Loan]
+      operationId: createLoan
+      summary: Registrar un préstamo.
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoanCreate'
+      responses:
+        '200':
+          description: Préstamo registrado o actualizado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoanResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '409':
+          description: El movimiento ya está vinculado o el abono excede el saldo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /loans/{loanId}:
+    get:
+      tags: [Loan]
+      operationId: getLoan
+      summary: Consultar el préstamo y sus abonos.
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+        - name: loanId
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/ExpenseIdSchema'
+      responses:
+        '200':
+          description: Préstamo de la cuenta.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoanResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '409':
+          description: El movimiento ya está vinculado o el abono excede el saldo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    put:
+      tags:
+        - Loan
+      summary: Actualizar el interés total y vencimiento de un préstamo pendiente.
+      operationId: updateLoan
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+        - name: loanId
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/ExpenseIdSchema'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoanUpdate'
+      responses:
+        '200':
+          description: Préstamo actualizado con el saldo recalculado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoanResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '409':
+          description: El préstamo está pagado o el nuevo total es menor que lo abonado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags: [Loan]
+      operationId: deleteLoan
+      summary: Eliminar un préstamo y desvincular o eliminar sus movimientos.
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+        - name: loanId
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/ExpenseIdSchema'
+        - name: deleteMovements
+          in: query
+          description: Si es true, elimina el desembolso y los abonos. De lo contrario conserva los movimientos.
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '204':
+          description: Préstamo eliminado.
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /loans/{loanId}/payments:
+    post:
+      tags: [Loan]
+      operationId: recordLoanPayment
+      summary: Registrar o vincular un abono al préstamo.
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+        - name: loanId
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/ExpenseIdSchema'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoanPaymentCreate'
+      responses:
+        '200':
+          description: Préstamo registrado o actualizado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoanResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '409':
+          description: El movimiento ya está vinculado o el abono excede el saldo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /loans/{loanId}/payments/{transactionId}:
+    patch:
+      tags: [Loan]
+      operationId: updateLoanPayment
+      summary: Actualizar un abono y su movimiento asociado.
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/AuthorizationHeader'
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+        - name: loanId
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/ExpenseIdSchema'
+        - name: transactionId
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/ExpenseIdSchema'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoanPaymentUpdate'
+      responses:
+        '200':
+          description: Préstamo actualizado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoanResponse'
+        '409':
+          description: El abono excede el saldo o se intentó cambiar un dato del comprobante bancario.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDto'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /auth/google/sign-in:
+    post:
+      tags:
+        - Auth
+      summary: Iniciar sesion con Google
+      description: |
+        La operacion autentica un usuario con Google y genera una sesion de la aplicacion.
+      operationId: signInWithGoogle
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignInRequestDto'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessTokenResponseDto'
+              x-codegen-returnType: jakarta.ws.rs.core.Response
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /auth/refresh:
+    post:
+      tags:
+        - Auth
+      summary: Refrescar sesion
+      description: |
+        La operacion rota el refresh token y genera una nueva sesion de la aplicacion.
+      operationId: refreshToken
+      x-codegen-async: true
+      parameters:
+        - $ref: '#/components/parameters/CallerNameHeader'
+        - $ref: '#/components/parameters/TraceParentHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshTokenRequestDto'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessTokenResponseDto'
+              x-codegen-returnType: jakarta.ws.rs.core.Response
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+components:
+  parameters:
+    CallerNameHeader:
+      name: caller-name
+      in: header
+      required: true
+      schema:
+        $ref: '#/components/schemas/CallerNameHeaderSchema'
+
+    TraceParentHeader:
+      name: trace-parent
+      in: header
+      required: true
+      schema:
+        $ref: '#/components/schemas/TraceParentHeaderSchema'
+
+    GmailAccessToken:
+      name: gmail-access-token
+      in: header
+      required: true
+      schema:
+        $ref: '#/components/schemas/GmailAccessTokenHeaderSchema'
+
+    AuthorizationHeader:
+      name: Authorization
+      in: header
+      required: true
+      schema:
+        $ref: '#/components/schemas/AuthorizationHeaderSchema'
+
+    IncomeIdPath:
+      name: incomeId
+      in: path
+      required: true
+      description: Identificador único del ingreso.
+      schema:
+        $ref: '#/components/schemas/ExpenseIdSchema'
+
+    ExpenseIdPath:
+      name: expenseId
+      in: path
+      required: true
+      description: Identificador único del gasto.
+      schema:
+        $ref: '#/components/schemas/ExpenseIdSchema'
+
+    RecipientQuery:
+      name: recipient
+      in: query
+      required: false
+      schema:
+        $ref: '#/components/schemas/RecipientSchema'
+
+    CategoryIdQuery:
+      name: categoryId
+      in: query
+      required: false
+      description: Identificador de la categoría del usuario.
+      schema:
+        $ref: '#/components/schemas/CategoryIdSchema'
+
+    CurrencyQuery:
+      name: currency
+      in: query
+      required: false
+      description: Moneda del gasto.
+      schema:
+        $ref: '#/components/schemas/CurrencyCodeSchema'
+
+    FromDateQuery:
+      name: from
+      in: query
+      required: false
+      schema:
+        $ref: '#/components/schemas/DateIsoSchema'
+
+    ToDateQuery:
+      name: to
+      in: query
+      required: false
+      schema:
+        $ref: '#/components/schemas/DateIsoSchema'
+
+    EncodedCursorQuery:
+      name: encodedCursor
+      in: query
+      required: false
+      description: Cursor codificado para obtener la siguiente página de resultados.
+      schema:
+        $ref: '#/components/schemas/EncodedCursorSchema'
+
+  responses:
+    BadRequestError:
+      description: Bad Request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDto'
+
+    UnauthorizedError:
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDto'
+
+    NotFoundError:
+      description: Not Found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDto'
+
+    InternalServerError:
+      description: Internal Server Error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDto'
+
+  schemas:
+    CallerNameHeaderSchema:
+      type: string
+      description: Componente que realizó la invocación al servicio.
+      pattern: '^[a-zA-Z0-9._-]+$'
+      examples:
+        - web
+
+    TraceParentHeaderSchema:
+      type: string
+      description: Cabecera de trazabilidad distribuida.
+      pattern: '^[0-9A-Fa-f]{2}-[0-9A-Fa-f]{32}-[0-9A-Fa-f]{16}-[0-9A-Fa-f]{2}$'
+      examples:
+        - 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-00
+
+    GmailAccessTokenHeaderSchema:
+      type: string
+      description: Token de acceso a la API de Gmail.
+      examples:
+        - <access-token>
+
+    AuthorizationHeaderSchema:
+      type: string
+      description: Token JWT de autenticación.
+      examples:
+        - Bearer <access-token>
+
+    ExpenseIdSchema:
+      type: string
+      description: Identificador único del gasto.
+      examples:
+        - 67dd91d7e4b0d92f2f123456
+
+    GmailMessageIdSchema:
+      type: string
+      description: Identificador del mensaje de Gmail asociado al gasto, si existe.
+      examples:
+        - 19cf42db92ad643c
+
+    RecipientSchema:
+      type: string
+      description: Texto contenido en destinatario del gasto.
+      examples:
+        - CIBERTEC
+
+    CommentsSchema:
+      type: string
+      description: Comentario asociado al gasto.
+      examples:
+        - Mensualidad junio
+
+    CategorySchema:
+      type: string
+      description: Categoría principal del gasto.
+      examples:
+        - ESTUDIOS
+
+    CategoryIdSchema:
+      type: string
+      pattern: '^[a-fA-F0-9]{24}$'
+      description: ObjectId nativo de MongoDB, representado como texto hexadecimal.
+
+    SourceSchema:
+      type: string
+      description: Origen o medio desde el cual se generó el gasto.
+      examples:
+        - BBVA_PLIN
+
+    EncodedCursorSchema:
+      type: string
+      description: Cursor codificado para continuar la paginación.
+      examples:
+        - MjAyNi0wNy0xMFQxNTozMDowMFp8NjRmMGY3YTlhMGYxYjJjM2Q0ZTVmNjAz
+
+    DateIsoSchema:
+      type: string
+      description: Fecha en formato ISO-8601.
+      pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'
+      examples:
+        - 2026-03-28T20:25:00Z
+
+    CurrencyCodeSchema:
+      type: string
+      description: Código de moneda del gasto. UNKNOWN indica que no se pudo inferir.
+      pattern: '^[A-Z]{3}$|^UNKNOWN$'
+      examples:
+        - PEN
+        - UNKNOWN
+
+    DecimalAmountSchema:
+      type: string
+      description: Monto decimal.
+      pattern: '^-?\d+(\.\d{1,4})?$'
+      examples:
+        - '-45.50'
+
+    PositiveAmountSchema:
+      type: string
+      description: Monto del gasto. Debe ser mayor a cero.
+      pattern: '^\d+(\.\d{1,4})?$'
+      examples:
+        - '155.50'
+
+    ExpenseCsvSchema:
+      type: string
+      format: binary
+      description: Archivo CSV exportado.
+      examples:
+        - |
+          gmailMessageId,date,source,currency,amount,category,comments,recipient
+          19d17bf0788578d2,2026-03-22T22:51:03Z,BBVA_PLIN,PEN,20.50,ESTUDIOS,Mensualidad junio,CIBERTEC INST
+
+    CategoryPatternSchema:
+      type: string
+      description: Tipo de patrón utilizado para identificar destinatarios.
+      pattern: '^(CONTAINS|NOT_CONTAINS)$'
+      examples:
+        - CONTAINS
+
+    CategoryRecipientPatternSchema:
+      type: string
+      description: |
+        Texto incluido en el nombre del beneficiario del gasto.
+        Por ejemplo: 'CIBERTEC INSTIT' → 'CIBERTEC'
+      examples:
+        - CIBERTEC
+
+    SignInRequestDto:
+      type: object
+      required:
+        - idToken
+      properties:
+        idToken:
+          type: string
+          description: idToken generado durante la autenticación OpenId Connect.
+          examples:
+            - eyJhbGciOiJSUzI...IsImtpZCI6ImQx
+
+    RefreshTokenRequestDto:
+      type: object
+      required:
+        - refreshToken
+      properties:
+        refreshToken:
+          type: string
+          description: Refresh token vigente de la sesion.
+          examples:
+            - z1U7zGr2YCB5GjNyROOOvbmBlfcaKGHZnfhfrnZ9Yuw
+
+    AccessTokenResponseDto:
+      type: object
+      properties:
+        accessToken:
+          type: string
+          examples:
+            - eyJ0eXAiOiJKV1QiL...bGciOiJSUzI1NiJ9.
+        refreshToken:
+          type: string
+          examples:
+            - z1U7zGr2YCB5GjNyROOOvbmBlfcaKGHZnfhfrnZ9Yuw
+        expiresIn:
+          type: number
+          examples:
+            - 1800
+        user:
+          type: object
+          description: Datos del usuario para el primer inicio de sesión.
+          properties:
+            id:
+              type: string
+              examples:
+                - 6a39fa71c63af9749672ee5e
+              description: ID de usuario en base de datos.
+            email:
+              type: string
+              examples:
+                - user.test@gmail.com
+              description: Dirección de correo electrónico Gmail.
+            fullName:
+              type: string
+              examples:
+                - Nicola Tesla
+              description: Nombre de usuario.
+            pictureUrl:
+              type: string
+              examples:
+                - 'https://lh3.googleusercontent.com/a/ACg8ocKh...MYC7APrrARMhrA'
+              description: URL de imagen de usuario.
+            plan:
+              type: string
+              examples:
+                - FREE
+                - PREMIUM
+              description: Tipo de plan adquirido por el usuario.
+            gmailConnected:
+              type: boolean
+              examples:
+                - true
+                - false
+              description: Flag que indica si el usuario se ha conectado mediante OpenID Connect.
+
+
+    TransactionDirection:
+      type: string
+      enum: [EXPENSE, INCOME]
+      description: Dirección del movimiento financiero.
+
+    TransactionScope:
+      type: string
+      enum: [EXPENSE, INCOME, ALL]
+      description: Conjunto de movimientos para la búsqueda.
+
+    IncomeType:
+      type: string
+      pattern: '^[A-Z][A-Z0-9_-]{0,39}$'
+      description: Identificador opcional del tipo de ingreso.
+      examples: [SALARY, FREELANCE, OTHER]
+
+    IncomeCadence:
+      type: string
+      enum: [ONE_TIME, WEEKLY, FORTNIGHTLY, MONTHLY, ANNUAL]
+      description: Periodicidad descriptiva del ingreso. No genera movimientos futuros.
+
+    LoanDirection:
+      type: string
+      enum: [RECEIVABLE, PAYABLE]
+      description: Deuda que otra persona tiene con la cuenta o que la cuenta tiene con otra persona.
+
+    LoanMovement:
+      type: string
+      enum: [PRINCIPAL, PAYMENT]
+      description: Papel de un movimiento vinculado al préstamo.
+
+    LoanStatus:
+      type: string
+      enum: [OPEN, PAID]
+
+    LoanRequestId:
+      type: string
+      pattern: '^[A-Za-z0-9_-]{1,64}$'
+      description: Clave opcional que permite reintentar la misma operación sin duplicarla.
+
+    LoanCreate:
+      type: object
+      description: Registra el préstamo y su principal de forma atómica. Puede vincular un movimiento existente de la cuenta.
+      required: [direction, counterparty, currency, principal, dueDate, date]
+      properties:
+        direction:
+          $ref: '#/components/schemas/LoanDirection'
+        counterparty:
+          type: string
+          minLength: 1
+          maxLength: 100
+        currency:
+          $ref: '#/components/schemas/CurrencyCodeSchema'
+        principal:
+          $ref: '#/components/schemas/PositiveAmountSchema'
+        interest:
+          $ref: '#/components/schemas/DecimalAmountSchema'
+          description: Importe fijo de interés en la misma moneda, igual a cero si se omite.
+        dueDate:
+          type: string
+          pattern: '^\d{4}-\d{2}-\d{2}$'
+          description: Calendar date (YYYY-MM-DD).
+        date:
+          $ref: '#/components/schemas/DateIsoSchema'
+        comments:
+          $ref: '#/components/schemas/CommentsSchema'
+        transactionId:
+          $ref: '#/components/schemas/ExpenseIdSchema'
+        requestId:
+          $ref: '#/components/schemas/LoanRequestId'
+
+    LoanUpdate:
+      type: object
+      required: [dueDate, interest]
+      properties:
+        dueDate:
+          type: string
+          pattern: '^\d{4}-\d{2}-\d{2}$'
+          description: Fecha calendario de vencimiento (YYYY-MM-DD).
+        interest:
+          $ref: '#/components/schemas/DecimalAmountSchema'
+
+    LoanPaymentCreate:
+      type: object
+      description: Crea un movimiento o vincula uno existente de la misma cuenta, moneda, monto y dirección.
+      required: [amount, date]
+      properties:
+        amount:
+          $ref: '#/components/schemas/PositiveAmountSchema'
+        date:
+          $ref: '#/components/schemas/DateIsoSchema'
+        comments:
+          $ref: '#/components/schemas/CommentsSchema'
+        transactionId:
+          $ref: '#/components/schemas/ExpenseIdSchema'
+        requestId:
+          $ref: '#/components/schemas/LoanRequestId'
+
+    LoanPaymentUpdate:
+      type: object
+      properties:
+        amount:
+          $ref: '#/components/schemas/PositiveAmountSchema'
+        date:
+          $ref: '#/components/schemas/DateIsoSchema'
+        comments:
+          $ref: '#/components/schemas/CommentsSchema'
+
+    LoanPaymentResponse:
+      type: object
+      required: [transactionId, amount, date]
+      properties:
+        transactionId:
+          $ref: '#/components/schemas/ExpenseIdSchema'
+        amount:
+          $ref: '#/components/schemas/PositiveAmountSchema'
+        date:
+          $ref: '#/components/schemas/DateIsoSchema'
+        amountAndDateEditable:
+          type: boolean
+          description: Permite modificar el importe y la fecha de abonos sin comprobante de Gmail.
+        comments:
+          $ref: '#/components/schemas/CommentsSchema'
+
+    LoanResponse:
+      type: object
+      required: [id, direction, counterparty, currency, principal, interest, dueDate, date,
+        principalTransactionId, paid, remaining, status, overdue, payments]
+      properties:
+        id:
+          $ref: '#/components/schemas/ExpenseIdSchema'
+        direction:
+          $ref: '#/components/schemas/LoanDirection'
+        counterparty:
+          type: string
+        currency:
+          $ref: '#/components/schemas/CurrencyCodeSchema'
+        principal:
+          $ref: '#/components/schemas/PositiveAmountSchema'
+        interest:
+          $ref: '#/components/schemas/DecimalAmountSchema'
+        dueDate:
+          type: string
+          pattern: '^\d{4}-\d{2}-\d{2}$'
+          description: Calendar date (YYYY-MM-DD).
+        date:
+          $ref: '#/components/schemas/DateIsoSchema'
+        comments:
+          $ref: '#/components/schemas/CommentsSchema'
+        principalTransactionId:
+          $ref: '#/components/schemas/ExpenseIdSchema'
+        paid:
+          $ref: '#/components/schemas/DecimalAmountSchema'
+        remaining:
+          $ref: '#/components/schemas/DecimalAmountSchema'
+        overdue:
+          type: boolean
+          description: Indica si el préstamo pendiente venció en la fecha local de la cuenta.
+        status:
+          $ref: '#/components/schemas/LoanStatus'
+        payments:
+          type: array
+          items:
+            $ref: '#/components/schemas/LoanPaymentResponse'
+
+    IncomeSaveRequest:
+      type: object
+      description: Datos requeridos para registrar un ingreso.
+      required:
+        - date
+        - detail
+        - currency
+        - amount
+      properties:
+        incomeType:
+          $ref: '#/components/schemas/IncomeType'
+        incomeCadence:
+          $ref: '#/components/schemas/IncomeCadence'
+        date:
+          $ref: '#/components/schemas/DateIsoSchema'
+        detail:
+          $ref: '#/components/schemas/IncomeSaveDetail'
+        currency:
+          $ref: '#/components/schemas/CurrencyCodeSchema'
+        amount:
+          $ref: '#/components/schemas/PositiveAmountSchema'
+
+    IncomeSaveDetail:
+      type: object
+      description: Detalle del ingreso a registrar.
+      required:
+        - source
+      properties:
+        comments:
+          $ref: '#/components/schemas/CommentsSchema'
+        source:
+          $ref: '#/components/schemas/SourceSchema'
+
+    IncomeUpdateRequest:
+      type: object
+      description: Datos requeridos para actualizar un ingreso.
+      required:
+        - detail
+        - currency
+        - amount
+      properties:
+        incomeType:
+          $ref: '#/components/schemas/IncomeType'
+        incomeCadence:
+          $ref: '#/components/schemas/IncomeCadence'
+        date:
+          $ref: '#/components/schemas/DateIsoSchema'
+        detail:
+          $ref: '#/components/schemas/IncomeUpdateDetail'
+        currency:
+          $ref: '#/components/schemas/CurrencyCodeSchema'
+        amount:
+          $ref: '#/components/schemas/PositiveAmountSchema'
+
+    IncomeUpdateDetail:
+      type: object
+      description: Detalle editable del ingreso.
+      required:
+        - comments
+      properties:
+        comments:
+          $ref: '#/components/schemas/CommentsSchema'
+
+    IncomeSaveResponse:
+      type: object
+      description: Respuesta al registrar un ingreso.
+      required: [incomeId]
+      properties:
+        incomeId:
+          $ref: '#/components/schemas/ExpenseIdSchema'
+
+    ExpenseSaveRequestDto:
+      type: object
+      description: Datos requeridos para registrar un gasto.
+      required:
+        - date
+        - detail
+        - currency
+        - amount
+      properties:
+        date:
+          $ref: '#/components/schemas/DateIsoSchema'
+        detail:
+          $ref: '#/components/schemas/ExpenseSaveDetail'
+        currency:
+          $ref: '#/components/schemas/CurrencyCodeSchema'
+        amount:
+          $ref: '#/components/schemas/PositiveAmountSchema'
+
+    ExpenseSaveDetail:
+      type: object
+      description: Detalle del gasto a registrar.
+      required:
+        - source
+      properties:
+        categoryId:
+          $ref: '#/components/schemas/CategoryIdSchema'
+        comments:
+          $ref: '#/components/schemas/CommentsSchema'
+        source:
+          $ref: '#/components/schemas/SourceSchema'
+
+    ExpenseUpdateRequestDto:
+      type: object
+      description: Datos requeridos para actualizar un gasto.
+      required:
+        - detail
+        - currency
+        - amount
+      properties:
+        date:
+          $ref: '#/components/schemas/DateIsoSchema'
+        detail:
+          $ref: '#/components/schemas/ExpenseUpdateDetail'
+        currency:
+          $ref: '#/components/schemas/CurrencyCodeSchema'
+        amount:
+          $ref: '#/components/schemas/PositiveAmountSchema'
+
+    ExpenseUpdateDetail:
+      type: object
+      description: Detalle del gasto a actualizar. Si se omite categoryId, se conserva la categoría asignada.
+      required:
+        - comments
+      properties:
+        categoryId:
+          $ref: '#/components/schemas/CategoryIdSchema'
+        comments:
+          $ref: '#/components/schemas/CommentsSchema'
+
+    ExpenseSaveResponseDto:
+      type: object
+      description: Respuesta al registrar un gasto.
+      properties:
+        expenseId:
+          $ref: '#/components/schemas/ExpenseIdSchema'
+
+    MovementSyncResponseDto:
+      type: object
+      properties:
+        gmailMessageIds:
+          type: array
+          description: |
+            Lista de identificadores de mensajes Gmail asociados a los movimientos
+            guardados durante el proceso de refresco.
+          items:
+            $ref: '#/components/schemas/GmailMessageIdSchema'
+          examples:
+            - - 19cf42db92ad643c
+              - 19d11517b0256b48
+
+    ExpenseUpdatedResponseDto:
+      type: object
+      properties:
+        ids:
+          type: array
+          description: |
+            Lista de identificadores de gastos actualizados.
+          items:
+            $ref: '#/components/schemas/ExpenseIdSchema'
+          examples:
+            - - 6a22585d9947f363c0e60a5c
+              - 6a22585d9947f363c0e60a76
+
+    MovementSearchResponseDto:
+      type: object
+      description: Resultado paginado de la búsqueda de movimientos.
+      properties:
+        movements:
+          type: array
+          description: Lista de movimientos encontrados.
+          items:
+            $ref: '#/components/schemas/MovementResponseDto'
+        nextCursor:
+          $ref: '#/components/schemas/EncodedCursorSchema'
+
+    MovementSummary:
+      type: object
+      required: [expenses, incomes, netDays]
+      properties:
+        expenses:
+          $ref: '#/components/schemas/MovementDirectionSummary'
+        incomes:
+          $ref: '#/components/schemas/MovementDirectionSummary'
+        netDays:
+          type: array
+          description: Saldo diario en la moneda solicitada. Ingresos menos gastos.
+          items:
+            $ref: '#/components/schemas/DailyMovementTotalDto'
+
+    MovementDirectionSummary:
+      type: object
+      required: [totalAmount, days]
+      properties:
+        totalAmount:
+          $ref: '#/components/schemas/DecimalAmountSchema'
+        days:
+          type: array
+          items:
+            $ref: '#/components/schemas/DailyMovementTotalDto'
+
+    ExpenseAnalysis:
+      type: object
+      required: [currencies]
+      properties:
+        currencies:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExpenseAnalysisCurrency'
+
+    ExpenseAnalysisCurrency:
+      type: object
+      required: [currency, totalAmount, categories]
+      properties:
+        currency:
+          $ref: '#/components/schemas/CurrencyCodeSchema'
+        totalAmount:
+          $ref: '#/components/schemas/DecimalAmountSchema'
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExpenseAnalysisCategory'
+
+    ExpenseAnalysisCategory:
+      type: object
+      required: [amount, ratio, percentage]
+      properties:
+        categoryId:
+          $ref: '#/components/schemas/CategoryIdSchema'
+        name:
+          type: string
+        amount:
+          $ref: '#/components/schemas/DecimalAmountSchema'
+        ratio:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 1
+        percentage:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 100
+
+    ExpenseBudgetSummary:
+      type: object
+      required: [categories, totals]
+      properties:
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExpenseCategoryResponse'
+        totals:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExpenseBudgetTotal'
+
+    ExpenseBudgetTotal:
+      type: object
+      required: [budgetPeriod, currency, amount]
+      properties:
+        budgetPeriod:
+          $ref: '#/components/schemas/ExpenseCategoryBudgetPeriod'
+        currency:
+          $ref: '#/components/schemas/ExpenseCategoryCurrency'
+        amount:
+          $ref: '#/components/schemas/DecimalAmountSchema'
+
+    DailyMovementTotalDto:
+      type: object
+      required: [date, totalAmount, currency]
+      properties:
+        date:
+          type: string
+          format: date
+          description: Calendar day in the account time zone.
+          examples: [2026-11-28]
+        totalAmount:
+          type: string
+          pattern: '^-?\d+(\.\d{1,4})?$'
+          description: Sum converted to the requested currency.
+          examples: ['123.45']
+        currency:
+          type: string
+          pattern: '^[A-Z]{3}$'
+          examples: [PEN]
+
+    CurrencyDto:
+      type: object
+      required: [code, symbol, name, decimalPrecision, enabled, default]
+      properties:
+        code:
+          type: string
+          pattern: '^[A-Z]{3}$'
+          examples: [PEN]
+        symbol:
+          type: string
+          examples: ['S/']
+        name:
+          type: string
+          examples: [Sol peruano]
+        decimalPrecision:
+          type: integer
+          minimum: 0
+          maximum: 4
+          examples: [2]
+        enabled:
+          type: boolean
+        default:
+          type: boolean
+
+    MovementResponseDto:
+      type: object
+      description: Representación de un movimiento.
+      properties:
+        direction:
+          $ref: '#/components/schemas/TransactionDirection'
+        incomeType:
+          $ref: '#/components/schemas/IncomeType'
+        incomeCadence:
+          $ref: '#/components/schemas/IncomeCadence'
+        loanId:
+          $ref: '#/components/schemas/ExpenseIdSchema'
+        loanMovement:
+          $ref: '#/components/schemas/LoanMovement'
+        id:
+          $ref: '#/components/schemas/ExpenseIdSchema'
+        gmailMessageId:
+          $ref: '#/components/schemas/GmailMessageIdSchema'
+        date:
+          type: string
+          format: date-time
+          description: Instante UTC ISO-8601 del gasto.
+          examples:
+            - 2026-03-19T15:30:00Z
+        detail:
+          $ref: '#/components/schemas/MovementResponseDetail'
+        currency:
+          $ref: '#/components/schemas/MovementResponseCurrency'
+        amount:
+          $ref: '#/components/schemas/PositiveAmountSchema'
+
+    MovementResponseCurrency:
+      type: object
+      description: Datos de la moneda del gasto.
+      properties:
+        code:
+          type: string
+          description: Código de la moneda.
+          examples:
+            - PEN
+        symbol:
+          type: string
+          description: Símbolo de la moneda.
+          examples:
+            - S/
+
+    MovementResponseDetail:
+      type: object
+      description: Detalle del gasto.
+      properties:
+        categoryId:
+          $ref: '#/components/schemas/CategoryIdSchema'
+        category:
+          $ref: '#/components/schemas/CategorySchema'
+        comments:
+          $ref: '#/components/schemas/CommentsSchema'
+        recipient:
+          $ref: '#/components/schemas/RecipientSchema'
+        source:
+          $ref: '#/components/schemas/MovementResponseSource'
+
+    MovementResponseSource:
+      type: object
+      required: [code, shortDescription]
+      properties:
+        code:
+          $ref: '#/components/schemas/SourceSchema'
+        shortDescription:
+          type: string
+          description: Descripción breve del origen definida en el catálogo de recibos.
+
+    PersonalFinancesSettings:
+      type: object
+      required: [expenses]
+      properties:
+        expenses:
+          $ref: '#/components/schemas/ExpenseSettings'
+
+    ExpenseSettings:
+      type: object
+      required: [categories, sync]
+      properties:
+        categories:
+          $ref: '#/components/schemas/ExpenseCategorySettings'
+        sync:
+          $ref: '#/components/schemas/ExpenseSyncSettings'
+
+    TimeZoneId:
+      type: string
+      minLength: 1
+      maxLength: 64
+      description: Identificador de zona horaria IANA. UTC también es válido.
+      examples: [America/Lima, America/New_York, Asia/Tokyo, UTC]
+
+    SyncBank:
+      type: object
+      required: [code, name]
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+
+    SyncBankSelection:
+      type: object
+      required: [selectedBankCodes]
+      properties:
+        selectedBankCodes:
+          type: array
+          uniqueItems: true
+          description: Una lista vacía pausa la sincronización de todos los bancos.
+          items:
+            type: string
+
+    SyncBankSettings:
+      type: object
+      required: [banks, selectedBankCodes]
+      properties:
+        banks:
+          type: array
+          items:
+            $ref: '#/components/schemas/SyncBank'
+        selectedBankCodes:
+          type: array
+          items:
+            type: string
+
+    UserPreferences:
+      type: object
+      required: [timeZone]
+      properties:
+        timeZone:
+          $ref: '#/components/schemas/TimeZoneId'
+        currency:
+          $ref: '#/components/schemas/CurrencyCodeSchema'
+        language:
+          type: string
+          pattern: '^(es|en)$'
+
+    UserPreferencesUpdate:
+      type: object
+      properties:
+        timeZone:
+          $ref: '#/components/schemas/TimeZoneId'
+        currency:
+          $ref: '#/components/schemas/CurrencyCodeSchema'
+        language:
+          type: string
+          pattern: '^(es|en)$'
+
+    ExpenseCategorySettings:
+      type: object
+      required: [assignmentLookbackDays]
+      properties:
+        assignmentLookbackDays:
+          type: integer
+          format: int32
+          minimum: 1
+          description: Días que usa el servidor al aplicar las reglas de categorías.
+
+    ExpenseSyncSettings:
+      type: object
+      required: [initialCheckpointLookbackDays]
+      properties:
+        initialCheckpointLookbackDays:
+          type: integer
+          format: int64
+          description: Días que usa el servidor para crear el checkpoint inicial de sincronización.
+
+    ExpenseCategoryAssignmentRequestDto:
+      type: object
+      properties:
+        overwriteExistingCategories:
+          type: boolean
+          default: true
+          description: |
+            Indica si se deben recalcular y reemplazar los gastos que ya tienen una categoría asignada.
+
+    ExpenseCategoryIcon:
+      type: object
+      description: Apariencia del ícono de la categoría.
+      properties:
+        name:
+          type: string
+          pattern: '^[a-z][a-z0-9_-]{0,31}$'
+          description: Si se omite, se muestran las iniciales.
+          examples: [food]
+        color:
+          type: string
+          pattern: '^(?:RED|ORANGE|YELLOW|GREEN|TEAL|BLUE|PURPLE|PINK)$'
+          description: Si se omite, se usa el color automático.
+
+    ExpenseCategoryBudgetPeriod:
+      type: string
+      enum: [MONTHLY, ANNUAL]
+      description: Período calendario en la zona horaria de la cuenta que determina qué gastos consumen el límite.
+
+    ExpenseCategoryCreate:
+      type: object
+      required: [name, limit]
+      properties:
+        name:
+          $ref: '#/components/schemas/CategorySchema'
+        icon:
+          $ref: '#/components/schemas/ExpenseCategoryIcon'
+        currency:
+          $ref: '#/components/schemas/CurrencyCodeSchema'
+        limit:
+          $ref: '#/components/schemas/PositiveAmountSchema'
+        budgetPeriod:
+          $ref: '#/components/schemas/ExpenseCategoryBudgetPeriod'
+          description: Si se omite, el límite es mensual.
+        recipientPatterns:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExpenseCategoryRecipientPatternRequest'
+        matching:
+          $ref: '#/components/schemas/ExpenseCategoryMatch'
+
+    ExpenseCategoryUpdate:
+      type: object
+      required: [name, limit]
+      properties:
+        name:
+          $ref: '#/components/schemas/CategorySchema'
+        icon:
+          $ref: '#/components/schemas/ExpenseCategoryIcon'
+          description: Si se omite, conserva la apariencia actual. Un objeto vacío restaura las iniciales y el color automático.
+        currency:
+          $ref: '#/components/schemas/CurrencyCodeSchema'
+        limit:
+          $ref: '#/components/schemas/PositiveAmountSchema'
+        budgetPeriod:
+          $ref: '#/components/schemas/ExpenseCategoryBudgetPeriod'
+          description: Si se omite, se conserva el período actual. Un cambio recalcula el saldo del nuevo período completo.
+        recipientPatterns:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExpenseCategoryRecipientPatternRequest'
+        matching:
+          $ref: '#/components/schemas/ExpenseCategoryMatch'
+        updateExistingExpenses:
+          type: boolean
+          default: true
+          description: Actualiza el nombre visible de los gastos existentes al renombrar la categoría.
+
+    ExpenseCategoryMatch:
+      type: object
+      description: Condiciones adicionales combinadas con AND. Al actualizar, omitir conserva las reglas; un objeto vacío las elimina.
+      properties:
+        amount:
+          $ref: '#/components/schemas/ExpenseCategoryAmountMatch'
+        time:
+          $ref: '#/components/schemas/ExpenseCategoryTimeMatch'
+        days:
+          type: array
+          description: Días de la semana en la zona horaria de la cuenta. Si hay varios, basta uno.
+          uniqueItems: true
+          items:
+            type: string
+            pattern: '^(MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY|SUNDAY)$'
+
+    ExpenseCategoryAmountMatch:
+      type: object
+      description: Montos en la moneda de la categoría. BETWEEN incluye ambos extremos.
+      required: [operator, value]
+      properties:
+        operator:
+          type: string
+          pattern: '^(GREATER_THAN|LESS_THAN|EQUAL|BETWEEN)$'
+        value:
+          $ref: '#/components/schemas/PositiveAmountSchema'
+        upperValue:
+          $ref: '#/components/schemas/PositiveAmountSchema'
+
+    ExpenseCategoryTimeMatch:
+      type: object
+      description: Horario de la cuenta con precisión de minutos. BETWEEN incluye ambos extremos. Si el inicio es posterior al fin, el intervalo cruza medianoche.
+      required: [operator, value]
+      properties:
+        operator:
+          type: string
+          pattern: '^(AFTER|BEFORE|BETWEEN)$'
+        value:
+          type: string
+          pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+        upperValue:
+          type: string
+          pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+
+    ExpenseCategoryRecipientPatternRequest:
+      type: object
+      required:
+        - code
+        - value
+      properties:
+        code:
+          $ref: '#/components/schemas/CategoryPatternSchema'
+        value:
+          $ref: '#/components/schemas/CategoryRecipientPatternSchema'
+
+    ExpenseCategoryCurrency:
+      type: object
+      properties:
+        code:
+          $ref: '#/components/schemas/CurrencyCodeSchema'
+        symbol:
+          type: string
+          examples:
+            - S/
+        decimalPrecision:
+          type: integer
+          minimum: 0
+          maximum: 4
+          examples: [2]
+
+    ExpenseCategoryResponse:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/CategoryIdSchema'
+        name:
+          $ref: '#/components/schemas/CategorySchema'
+        icon:
+          $ref: '#/components/schemas/ExpenseCategoryIcon'
+        currency:
+          $ref: '#/components/schemas/ExpenseCategoryCurrency'
+        limit:
+          $ref: '#/components/schemas/ExpenseCategoryLimit'
+        budgetPeriod:
+          $ref: '#/components/schemas/ExpenseCategoryBudgetPeriod'
+        budgetStart:
+          type: string
+          format: date
+          description: Primer día incluido en el cálculo del saldo en la zona horaria de la cuenta.
+          examples: ['2027-01-01']
+        budgetEndExclusive:
+          type: string
+          format: date
+          description: Primer día del siguiente período en la zona horaria de la cuenta, excluido del cálculo del saldo.
+          examples: ['2028-01-01']
+        recipientPatterns:
+          description: Basta una inclusion CONTAINS cuando hay inclusiones. Cualquier coincidencia NOT_CONTAINS descarta el gasto.
+          type: array
+          items:
+            $ref: '#/components/schemas/ExpenseCategoryRecipientPatternResponse'
+        matching:
+          $ref: '#/components/schemas/ExpenseCategoryMatch'
+
+    ExpenseCategoryRecipientPatternResponse:
+      type: object
+      properties:
+        code:
+          $ref: '#/components/schemas/CategoryPatternSchema'
+        value:
+          $ref: '#/components/schemas/CategoryRecipientPatternSchema'
+
+    ExpenseCategoryLimit:
+      type: object
+      required: [amount, balance, isExceeded, usageRatio]
+
+      properties:
+        amount:
+          $ref: '#/components/schemas/PositiveAmountSchema'
+        isExceeded:
+          type: boolean
+          description: Indica si el límite fue excedido.
+          examples:
+            - false
+        usageRatio:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 1
+          description: Fracción del límite consumido para la barra de progreso.
+        balance:
+          $ref: '#/components/schemas/DecimalAmountSchema'
+
+    ErrorDto:
+      type: object
+      properties:
+        origin:
+          $ref: '#/components/schemas/ErrorOrigin'
+        code:
+          type: string
+          description: Código funcional o técnico del error.
+          examples:
+            - Default
+        message:
+          type: string
+          description: Descripción del error.
+          examples:
+            - No hemos podido realizar tu operación. Estamos trabajando para solucionar el inconveniente.
+
+    ErrorOrigin:
+      type: string
+      description: Origen del error.
+      enum:
+        - OWN
+        - PARTNER
+        - THIRD_PARTY
+      examples:
+        - OWN

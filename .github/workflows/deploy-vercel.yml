@@ -1,0 +1,113 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Deployment target or publish image only
+        type: choice
+        options: [preview, production, publish]
+        default: preview
+      image_digest:
+        description: Published image digest (required for production)
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: vercel-backend
+
+jobs:
+  deploy:
+    if: github.ref_name == github.event.repository.default_branch && github.ref_type == 'branch'
+    runs-on: ubuntu-24.04
+    env:
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+      IMAGE: vcr.vercel.com/${{ vars.VERCEL_TEAM_SLUG }}/${{ vars.VERCEL_PROJECT_SLUG }}/backend
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Check build inputs
+        run: |
+          : "${VERCEL_ORG_ID:?Set the Vercel team ID}"
+          : "${VERCEL_PROJECT_ID:?Set the Vercel project ID}"
+          : "${VERCEL_TEAM_SLUG:?Set the Vercel team slug}"
+          : "${VERCEL_PROJECT_SLUG:?Set the Vercel project slug}"
+          : "${VERCEL_TOKEN:?Set the Vercel deployment secret}"
+          if [[ "$TARGET" == production ]]; then
+            [[ "$INPUT_DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]] || {
+              printf '::error::Supply the digest of the published image.\n'
+              exit 1
+            }
+          else
+            : "${GH_PACKAGES_TOKEN:?Set the GitHub Packages secret}"
+          fi
+        env:
+          TARGET: ${{ inputs.target }}
+          INPUT_DIGEST: ${{ inputs.image_digest }}
+          VERCEL_TEAM_SLUG: ${{ vars.VERCEL_TEAM_SLUG }}
+          VERCEL_PROJECT_SLUG: ${{ vars.VERCEL_PROJECT_SLUG }}
+          GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      - uses: docker/setup-buildx-action@v3
+        if: inputs.target != 'production'
+
+      - name: Build the Linux image
+        if: inputs.target != 'production'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile.vercel
+          platforms: linux/amd64
+          provenance: false
+          sbom: false
+          tags: ${{ env.IMAGE }}:${{ github.sha }}
+          secrets: |
+            github_token=${{ secrets.GH_PACKAGES_TOKEN }}
+          load: true
+
+      - name: Log in to Vercel Container Registry
+        if: inputs.target != 'production'
+        uses: vercel/vcr-action/login@v1
+        with:
+          team: ${{ vars.VERCEL_ORG_ID }}
+
+      - name: Push the image to Vercel Container Registry
+        if: inputs.target != 'production'
+        id: image
+        shell: bash
+        run: |
+          image_ref="$IMAGE:$GITHUB_SHA"
+          docker push "$image_ref"
+          digest=$(docker buildx imagetools inspect "$image_ref" --format '{{json .Manifest}}' | jq -er '.digest')
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          printf 'digest=%s\n' "$digest" >> "$GITHUB_OUTPUT"
+          printf 'Published `%s@%s`\n\nUse `image_digest`: `%s`\n' "$IMAGE" "$digest" "$digest" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-node@v4
+        if: inputs.target != 'publish'
+        with:
+          node-version: '24'
+
+      - name: Deploy the published digest
+        if: inputs.target != 'publish'
+        env:
+          DIGEST: ${{ steps.image.outputs.digest || inputs.image_digest }}
+          TARGET: ${{ inputs.target }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          [[ "$DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]
+          deploy_dir=$(mktemp -d "$RUNNER_TEMP/vercel-backend.XXXXXX")
+          jq -n --arg image "$IMAGE@$DIGEST" '{
+            services: {backend: {runtime: "container", image: $image}},
+            rewrites: [{source: "/(.*)", destination: {service: "backend"}}]
+          }' > "$deploy_dir/vercel.json"
+          deployment_url=$(npx --yes vercel@68.6.0 deploy --cwd "$deploy_dir" \
+            --environment "$TARGET" --yes)
+          printf 'Requested %s deployment [%s](%s) from `%s`\n' "$TARGET" "$deployment_url" "$deployment_url" "$DIGEST" >> "$GITHUB_STEP_SUMMARY"

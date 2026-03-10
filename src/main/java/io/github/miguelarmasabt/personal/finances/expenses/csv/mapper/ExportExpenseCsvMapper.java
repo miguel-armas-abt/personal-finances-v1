@@ -1,0 +1,20 @@
+package io.github.miguelarmasabt.personal.finances.expenses.csv.mapper;
+
+import io.github.miguelarmasabt.config.MappingConfig;
+import io.github.miguelarmasabt.personal.finances.expenses.csv.dto.ExpenseCsvRowDto;
+import io.github.miguelarmasabt.personal.finances.expenses.rest.server.beans.MovementResponseDto;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+
+@Mapper(config = MappingConfig.class)
+public interface ExportExpenseCsvMapper {
+
+  @Mapping(target = "date", source = "date")
+  @Mapping(target = "source", source = "detail.source.code")
+  @Mapping(target = "currency", source = "currency.code")
+  @Mapping(target = "amount", source = "amount")
+  @Mapping(target = "category", source = "detail.category")
+  @Mapping(target = "comments", source = "detail.comments")
+  @Mapping(target = "recipient", source = "detail.recipient")
+  ExpenseCsvRowDto toCsvRow(MovementResponseDto expense);
+}

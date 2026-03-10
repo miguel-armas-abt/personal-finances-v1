@@ -1,0 +1,2 @@
+resources/scripts/mongosh-generator/*.sh text eol=lf
+resources/scripts/mongosh-generator/variables.env text eol=lf

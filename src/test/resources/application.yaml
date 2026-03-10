@@ -1,0 +1,20 @@
+quarkus:
+  mongodb:
+    database: personal_finances_test
+    devservices:
+      enabled: true
+  rest-client:
+    gmail:
+      url: https://gmail.googleapis.com/gmail/v1
+      logging:
+        scope: request-response
+        body-limit: 4096
+      params:
+        messages:
+          page-size: 5
+
+configuration:
+  technical:
+    google:
+      open-id:
+        client-id: dummy.apps.googleusercontent.com
