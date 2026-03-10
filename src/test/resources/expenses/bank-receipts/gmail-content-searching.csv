@@ -1,0 +1,8 @@
+code,messageSender,messageSubject
+IBK_PLIN,servicioalcliente@netinterbank.com.pe,Constancia de Pago Plin
+BCP_CREDIT_CARD,notificaciones@notificacionesbcp.com.pe,Realizaste un consumo con tu Tarjeta de Crédito BCP - Servicio de Notificaciones BCP
+BBVA_DEBIT_CARD,procesos@bbva.com.pe,Has realizado un consumo con tu tarjeta BBVA
+BCP_DEBIT_CARD,notificaciones@notificacionesbcp.com.pe,Realizaste un consumo con tu Tarjeta de Débito BCP - Servicio de Notificaciones BCP
+BBVA_PLIN_MERCHANT_QR,procesos@bbva.com.pe,Constancia de pago a comercios con QR
+BCP_YAPE_PAYMENT,notificaciones@yape.pe,Pago exitoso
+BBVA_SERVICE_PAYMENT,procesos@bbva.com.pe,BBVA - Constancia Pago de servicios
