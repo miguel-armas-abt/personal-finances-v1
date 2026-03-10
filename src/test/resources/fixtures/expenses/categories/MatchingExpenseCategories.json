@@ -1,0 +1,45 @@
+[
+  {
+    "name": "TRANSPORTE",
+    "recipientPatterns": [
+      {"code": "NOT_CONTAINS", "value": "José"},
+      {"code": "NOT_CONTAINS", "value": "Tienda"}
+    ],
+    "matching": {
+      "days": ["MONDAY", "WEDNESDAY"],
+      "amount": {"operator": "BETWEEN", "value": "6.00", "upperValue": "10.00"},
+      "time": {"operator": "BETWEEN", "value": "08:00", "upperValue": "09:15"}
+    }
+  },
+  {
+    "name": "Noche",
+    "matching": {
+      "days": ["MONDAY"],
+      "time": {"operator": "BETWEEN", "value": "22:00", "upperValue": "02:00"}
+    }
+  },
+  {
+    "name": "Otros",
+    "matching": {"amount": {"operator": "GREATER_THAN", "value": "3.00"}}
+  },
+  {
+    "name": "EDUCACION",
+    "recipientPatterns": [
+      {"code": "CONTAINS", "value": "ISIL"},
+      {"code": "CONTAINS", "value": "Universidad Ideal"},
+      {"code": "NOT_CONTAINS", "value": "Anulado"}
+    ]
+  },
+  {
+    "name": "Dólares",
+    "currency": {"code": "USD", "symbol": "$", "decimalPrecision": 2},
+    "matching": {"amount": {"operator": "EQUAL", "value": "12.00"}}
+  },
+  {
+    "name": "Entretenimiento",
+    "currency": {"code": "PEN", "symbol": "S/", "decimalPrecision": 2},
+    "recipientPatterns": [{"code": "CONTAINS", "value": "JUAN PABLO NAVARRE"}],
+    "matching": {"amount": {"operator": "LESS_THAN", "value": "15.00"}}
+  },
+  {"name": "Sin coincidencias"}
+]

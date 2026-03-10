@@ -1,0 +1,5 @@
+configuration:
+  business:
+    expenses:
+      sync:
+        initial-checkpoint-lookback-days: 365
