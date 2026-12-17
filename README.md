@@ -9,10 +9,28 @@ Reemplazar los siguientes valores donde corresponda:
 | `<APP_CONTAINER>` | `personal-finances-v1`                           |
 | `<APP_PORTS>`     | `8080:8080`                                      |
 
+---
+
+
+
+---
+
 ## ▶️ Local
 
-1. Descargar e instalar [commons-quarkus-parent](https://github.com/miguel-armas-abt/commons-quarkus-parent/README.md)
-2. Configurar las [variables de entorno](./variables.env) en el IDE. Usa el ID OAuth de tipo **Aplicación web** de Google Cloud en `GOOGLE_WEB_CLIENT_ID`. Debe coincidir con el valor de la app móvil, ya que aquí se valida la audiencia del token.
+1. Descargar [commons-quarkus-parent](https://github.com/miguel-armas-abt/commons-quarkus-parent) desde GitHub Packages.
+
+```sh
+# Set GitHub token in session
+read -rsp "GitHub token: " GITHUB_PACKAGES_TOKEN; export GITHUB_PACKAGES_TOKEN; echo
+
+# Build and download dependencies 
+./mvnw -B -U -s .mvn/settings.xml dependency:go-offline
+
+# Remove the GitHub Token from session
+unset GITHUB_PACKAGES_TOKEN
+```
+
+2. Configurar las [variables de entorno](./.env) en el IDE. Usa el ID OAuth de tipo **Aplicación web** de Google Cloud en `GOOGLE_WEB_CLIENT_ID`. Debe coincidir con el valor de la app móvil, ya que aquí se valida la audiencia del token.
 3. Ejecutar [scripts de inicialización de base de datos](resources/scripts/mongosh-generator).
 4. Ejecutar aplicación
 

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings
+    xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
+    https://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+  <servers>
+    <server>
+      <id>commons-quarkus-parent</id>
+      <username>miguel-armas-abt</username>
+      <password>${env.GITHUB_PACKAGES_TOKEN}</password>
+    </server>
+
+    <server>
+      <id>commons-quarkus</id>
+      <username>miguel-armas-abt</username>
+      <password>${env.GITHUB_PACKAGES_TOKEN}</password>
+    </server>
+  </servers>
+
+  <profiles>
+    <profile>
+      <id>github-releases</id>
+
+      <repositories>
+        <repository>
+          <id>commons-quarkus-parent</id>
+          <url>https://maven.pkg.github.com/miguel-armas-abt/commons-quarkus-parent</url>
+          <releases>
+            <enabled>true</enabled>
+          </releases>
+          <snapshots>
+            <enabled>false</enabled>
+          </snapshots>
+        </repository>
+
+        <repository>
+          <id>commons-quarkus</id>
+          <url>https://maven.pkg.github.com/miguel-armas-abt/commons-quarkus</url>
+          <releases>
+            <enabled>true</enabled>
+          </releases>
+          <snapshots>
+            <enabled>false</enabled>
+          </snapshots>
+        </repository>
+      </repositories>
+    </profile>
+  </profiles>
+
+  <activeProfiles>
+    <activeProfile>github-releases</activeProfile>
+  </activeProfiles>
+
+</settings>

@@ -1,0 +1,10 @@
+.git
+.github
+.idea
+.vscode
+.vercel
+
+target
+
+.env
+*.log
